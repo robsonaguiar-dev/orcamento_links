@@ -45,6 +45,9 @@ section{margin-top:34px}
 .part .meta{font:400 12.5px var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
 .nums{text-align:right;font:500 13px var(--font-mono);font-variant-numeric:tabular-nums;display:grid;gap:2px}
 .nums strong{font-size:16px}
+.alts{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}
+.alts a{font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:var(--bg)}
+.alts a:hover{border-color:var(--accent)}
 .realp{display:grid;gap:3px;margin-top:8px;font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .realp input{width:110px;justify-self:end;font:500 13px var(--font-mono);padding:6px 8px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:right}
 @media (max-width:700px){.realp input{justify-self:start}}
@@ -93,7 +96,7 @@ section{margin-top:34px}
   <div class="list" id="list"></div>
   <div class="sum" id="sum"></div>
 </section>
-<p class="fine">Preços projetados para a semana de 23/11/2026, a partir da cotação de 13/11/2026 (à vista no PIX), com alta prevista em memória e SSD. São estimativas e variam de loja para loja. O lucro é o valor médio mostrado ao cliente menos o custo das peças. Confira o preço em cada link e digite o preço real no campo de cada peça para recalcular o lucro. Peças marcadas em amarelo têm link genérico ou preço não cotado.</p>
+<p class="fine">Preços projetados para a semana de 23/11/2026, a partir da cotação de 13/11/2026 (à vista no PIX), com alta prevista em memória e SSD. São estimativas e variam de loja para loja. O lucro é o valor médio mostrado ao cliente menos o custo das peças. Não consigo confirmar o estoque em tempo real: use as outras lojas e os botões de busca (que mostram o que está disponível agora). Confira o preço em cada link e digite o preço real no campo de cada peça para recalcular o lucro. Peças marcadas em amarelo têm link genérico ou preço não cotado.</p>
 </div>
 
 <script>
@@ -132,6 +135,49 @@ const C=[
 /* Projeção para a semana de 23/11/2026: base 13/11/2026 + variação provável por categoria. */
 const DR={cpu:1,board:1,ram:1.05,ssd:1.02,gpu:1.02,cool:1,case:1,psu:1,os:1};
 C.forEach(c=>{const f=DR[c.cat]||1;if(c.l===null){c.v=Math.round(c.v*f)}else if(c.l>0){c.l=Math.round(c.l*f);c.v=Math.round(c.l*1.1)}});
+
+/* ===== Links alternativos (conferidos em buscas de 01/12/2026; disponibilidade muda a toda hora) ===== */
+const key=c=>c.cat+"|"+c.nome+(c.ex?"|"+c.ex:"");
+const OVR={
+ "cool|DeepCool Gammaxx AG400":{prod:"DeepCool Gammaxx AG400 120mm (R-AG400-BKNNMN-G-1)",loja:"TerabyteShop",url:"https://www.terabyteshop.com.br/produto/23224/cooler-para-processador-deepcool-gammaxx-ag400-120mm-intel-amd-r-ag400-bknnmn-g-1",fl:null},
+ "cool|DeepCool AK400 Digital SE":{prod:"DeepCool AK400 Digital 120mm (R-AK400-BKADMN-G)",loja:"Pichau",url:"https://www.pichau.com.br/cooler-para-processador-deepcool-ak400-digital-120mm-preto-r-ak400-bkadmn-g",fl:null},
+ "psu|Fonte 850 W 80 Plus Gold":{prod:"MSI MAG A850GL PCIE5 850W 80 Plus Gold (full modular)",loja:"TerabyteShop",url:"https://www.terabyteshop.com.br/produto/29394/fonte-msi-mag-a850gl-pcie5-850w-80-plus-gold-pfc-ativo-full-modular-preto-mag-a850gl-pcie5",fl:"Modelo trocado por um com mais oferta. Confirme o preço no link."},
+ "os|Windows 11 Pro 64 bits":{prod:"Microsoft Windows 11 Pro 64 bits COEM DVD (FQC-10520)",loja:"KaBuM",url:"https://www.kabum.com.br/produto/458932/microsoft-windows-11-pro-64-bits-coem-dvd-midia-fisica-fqc-10520",fl:"Confirme o preço no link."}
+};
+const EXTRA={
+ "cpu|Intel Core Ultra 5 245K":{q:"Core Ultra 5 245K",a:[["KaBuM","https://www.kabum.com.br/produto/645180/processador-intel-core-ultra-5-245k-5-2ghz-ate-14-nucleos-com-suporte-a-pcie-5-0-e-4-0-e-suporte-a-ddr5-bx80768245k"],["Pichau","https://www.pichau.com.br/processador-intel-core-ultra-5-245k-14-core-14-threads-4-2ghz-5-2ghz-turbo-cache-24mb-lga1851-bx80768245k-br"],["KaBuM (outro anúncio)","https://www.kabum.com.br/produto/1059020/processador-intel-core-ultra-5-245k-socket-lga-1851-24mb"]]},
+ "cpu|Intel Core Ultra 7 265K":{q:"Core Ultra 7 265K",a:[["TerabyteShop","https://www.terabyteshop.com.br/produto/32044/processador-intel-core-ultra-7-265k-39-ghz-55ghz-turbo-serie-2-20-cores-20-threads-lga-1851-bx80768265k"],["Pichau","https://www.pichau.com.br/processador-intel-core-ultra-7-265k-20-core-20-threads-3-9ghz-5-5ghz-turbo-cache-30mb-lga1851-bx80768265k-br"],["KaBuM","https://www.kabum.com.br/produto/645178/processador-intel-core-ultra-7-265k-3-9ghz-5-5ghz-turbo-cache-30mb-20-nucleos-20-threads-lga-1851-com-video-integrado-bx80768265k"]]},
+ "cpu|Intel Core Ultra 7 265":{q:"Core Ultra 7 265",a:[["KaBuM","https://www.kabum.com.br/produto/928069/processador-intel-265-core-ultra-7-1851-3-9-ghz-box-turbo-5-5-ghz-bx80768265"],["KaBuM (outro anúncio)","https://www.kabum.com.br/produto/1059015/processador-intel-core-ultra-7-265-socket-lga-1851-30mb"],["Pichau (sem -BR)","https://www.pichau.com.br/processador-intel-core-ultra-7-265-20-core-20-threads-2-40ghz-5-3ghz-turbo-cache-30mb-lga1851-bx80768265"]]},
+ "cpu|AMD Ryzen 5 7600":{q:"Ryzen 5 7600",a:[["KaBuM","https://www.kabum.com.br/produto/405799/processador-amd-ryzen-5-7600-3-8ghz-5-1ghz-max-turbo-cache-38mb-6-nucleos-12-threads-am5-com-video-integrado-100-100001015box"],["Pichau","https://www.pichau.com.br/processador-amd-ryzen-5-7600-6-core-12-threads-3-8ghz-5-1ghz-turbo-cache-38mb-am5-100-100001015box"]]},
+ "cpu|AMD Ryzen 7 7700":{q:"Ryzen 7 7700",a:[["KaBuM","https://www.kabum.com.br/produto/405801/processador-amd-ryzen-7-7700-5-3ghz-max-turbo-cache-40mb-am5-8-nucleos-video-integrado-100-100000592box"],["TerabyteShop","https://www.terabyteshop.com.br/produto/23411/processador-amd-ryzen-7-7700-38ghz-53ghz-turbo-8-cores-16-threads-am5-com-cooler-amd-wraith-prism-100-100000592box"],["Pichau (-BR)","https://www.pichau.com.br/processador-amd-ryzen-7-7700-8-core-16-threads-3-8ghz-5-3ghz-turbo-cache-40mb-am5-100-100000592box-br"]]},
+ "cpu|AMD Ryzen 7 9700X":{q:"Ryzen 7 9700X",a:[["TerabyteShop","https://www.terabyteshop.com.br/produto/30039/processador-amd-ryzen-7-9700x-38ghz-55ghz-turbo-8-cores-16-threads-am5-sem-cooler-100-100001404wof"],["KaBuM","https://www.kabum.com.br/produto/609954/processador-amd-ryzen-7-9700x-3-8-ghz-5-5-ghz-max-turbo-cache-40mb-8-nucleos-16-threads-am5-com-video-integrado-100-100001404wof"]]},
+ "board|Gigabyte B860M H":{q:"placa mae B860M LGA1851",a:[["KaBuM · ASUS Prime B860M-A (equivalente)","https://www.kabum.com.br/produto/703173/placa-mae-asus-prime-b860m-a-intel-lga-1851-matx-ddr5-prime-b860m-a"],["KaBuM · Gigabyte B860M E (equivalente)","https://www.kabum.com.br/produto/1022054/placa-mae-gigabyte-b860m-e-ddr5-lga-1851-matx-m-2-nvme-hdmi-rev-1-0"]]},
+ "board|Gigabyte B860M Eagle Plus WiFi6":{q:"placa mae B860M wifi LGA1851",a:[["KaBuM · MSI B860M Gaming WiFi (equivalente)","https://www.kabum.com.br/produto/1006967/placa-mae-msi-b860m-gaming-wifi-intel-lga-1851-matx-wf-blt-ddr5-b860m-gaming-wifi"],["Terabyte · Gigabyte B860M Gaming WIFI6 (equivalente)","https://www.terabyteshop.com.br/produto/35964/placa-mae-gigabyte-b860m-gaming-wifi6-chipset-b860-intel-lga-1851-matx-ddr5"]]},
+ "board|Gigabyte B860M Aorus Elite":{q:"B860M Aorus Elite",a:[["Terabyte · Aorus Elite WiFi6E (open box)","https://www.terabyteshop.com.br/produto/43252/placa-mae-gigabyte-b860m-aorus-elite-wifi6e-chipset-b860-intel-lga-1851-matx-ddr5-open-box"],["Terabyte · B860M Gaming X (equivalente)","https://www.terabyteshop.com.br/produto/37522/placa-mae-gigabyte-b860m-gaming-x-chipset-b860-intel-lga-1851-matx-ddr5"]]},
+ "board|ASUS B650M-AYW WIFI":{q:"placa mae B650M AM5",a:[["KaBuM · MSI PRO B650M-B (equivalente)","https://www.kabum.com.br/produto/685202/placa-mae-msi-pro-b650m-b-amd-am5-matx-ddr5-preto-pro-b650m-b"],["KaBuM · Gigabyte B650M D3HP AX (equivalente)","https://www.kabum.com.br/produto/730583/placa-mae-gigabyte-b650m-d3hp-ax-amd-am5-matx-bluetooth-ddr5-b650m-d3hp-ax"]]},
+ "board|Gigabyte B650M Aorus Elite":{q:"B650M Aorus Elite",a:[["KaBuM","https://www.kabum.com.br/produto/452846/placa-mae-gigabyte-b650m-aorus-elite-amd-am5-micro-atx-ddr5"],["TerabyteShop","https://www.terabyteshop.com.br/produto/22809/placa-mae-gigabyte-b650m-aorus-elite-chipset-b650-amd-am5-atx-ddr5"],["Terabyte · MSI B650M Gaming WiFi (equivalente)","https://www.terabyteshop.com.br/produto/33485/placa-mae-msi-b650m-gaming-wifi-chipset-b650-amd-am5-matx-ddr5"]]},
+ "ram|32 GB DDR5-5600 (2×16 GB)|cl40":{q:"memoria ddr5 32gb 2x16 5600 kingston fury beast",a:[["KaBuM","https://www.kabum.com.br/produto/285968/memoria-ram-kingston-fury-beast-32gb-2x16gb-5600mhz-ddr5-cl40-para-intel-xmp-preto-kf556c40bbk2-32"],["TerabyteShop","https://www.terabyteshop.com.br/produto/20396/memoria-ddr5-kingston-fury-beast-32gb-2x16gb-5600mhz-black-kf556c40bbk2-32"],["Pichau","https://www.pichau.com.br/memoria-kingston-fury-beast-32gb-2x16gb-ddr5-5600mhz-c40-preta-kf556c40bbk2-32"]]},
+ "ram|32 GB DDR5-5600 (2×16 GB)|expo":{q:"memoria ddr5 32gb 2x16 5600 cl36 kingston fury beast",a:[["KaBuM · versão RGB branca (equivalente)","https://www.kabum.com.br/produto/448302/memoria-ram-kingston-fury-beast-rgb-32gb-2x16gb-5600mhz-ddr5-cl36-branco-kf556c36bweak2-32"],["Terabyte · versão RGB preta (equivalente)","https://www.terabyteshop.com.br/produto/22658/memoria-ddr5-kingston-fury-beast-rgb-32gb-2x16gb-5600mhz-black-kf556c36bbeak2-32"],["KaBuM · 6000 MHz CL30 EXPO (equivalente)","https://www.kabum.com.br/produto/616568/memoria-ram-kingston-fury-beast-expo-32gb-2x16gb-6000mt-s-ddr5-dimm-cl30-preto-kf560c30bbek2-32"]]},
+ "ssd|NVMe 1 TB PCIe 4.0":{q:"ssd nvme 1tb pcie 4.0",a:[["TerabyteShop · Kingston NV3 (equivalente)","https://www.terabyteshop.com.br/produto/31564/ssd-kingston-nv3-1tb-m2-nvme-2280-pcie-40-leitura-6000mbs-e-gravacao-4000mbs-snv3s1000g"],["KaBuM · Kingston NV3 (equivalente)","https://www.kabum.com.br/produto/633107/ssd-kingston-1tb-padrao-nv3-m-2-2280-nvme-4-0-gen-4x4-leitura-6000-e-gravacao-4000mbps-ultra-rapido-snv3s-1000g"]]},
+ "ssd|NVMe 1 TB PCIe 4.0 alto desempenho":{q:"ssd kingston kc3000 1tb",a:[["KaBuM","https://www.kabum.com.br/produto/272331/ssd-1tb-kingston-kc3000-m-2-2280-pcie-nvme-leitura-7000mb-s-e-gravacao-6000mb-s-skc3000s-1024g"]]},
+ "ssd|NVMe 1 TB PCIe 4.0 premium":{q:"ssd nvme 1tb 7000mb/s",a:[["KaBuM · Kingston KC3000 (equivalente)","https://www.kabum.com.br/produto/272331/ssd-1tb-kingston-kc3000-m-2-2280-pcie-nvme-leitura-7000mb-s-e-gravacao-6000mb-s-skc3000s-1024g"]]},
+ "gpu|NVIDIA RTX A2000 12 GB":{q:"RTX A2000 12GB",a:[["KaBuM","https://kabum.com.br/produto/382291/placa-de-video-pny-quadro-a2000-rtx-a2000-nvidia-geforce-12gb-gddr6-192bits-vcnrtxa200012gb-pb"],["Pichau (versão -NAC)","https://www.pichau.com.br/placa-de-video-pny-quadro-rtx-a2000-12gb-gddr6-192-bit-vcnrtxa200012gb-pb-nac"]]},
+ "gpu|NVIDIA T1000 8 GB":{q:"T1000 8GB",a:[["Pichau (versão -NAC)","https://www.pichau.com.br/placa-de-video-pny-quadro-t1000-8gb-gddr6-128-bit-vcnt10008gb-pb-nac"],["KaBuM · T1000 4 GB (menos memória)","https://www.kabum.com.br/produto/264859/placa-de-video-pny-nvidia-geforce-quadro-turing-t1000-4gb-gddr6-128-bits-dp-vcnt1000-pb"]]},
+ "cool|Cooler original AMD Wraith Stealth":{q:"ryzen 5 7600",a:[]},
+ "cool|DeepCool Gammaxx AG400":{q:"deepcool ag400",a:[["KaBuM · AG400 BK ARGB V2 (equivalente)","https://www.kabum.com.br/produto/1003773/air-cooler-deepcool-ag400-bk-argb-v2-preto"],["KaBuM · AG400 G2 ARGB (equivalente)","https://www.kabum.com.br/produto/1046796/air-cooler-deepcool-ag400-g2-argb-preto-am5-lga-1851"],["Pichau · AG400 ARGB (equivalente)","https://www.pichau.com.br/cooler-para-processador-deepcool-ag400-argb-120mm-preto-r-ag400-bkanmc-g-1"]]},
+ "cool|DeepCool AK400 Digital SE":{q:"deepcool ak400",a:[["Terabyte · AK400 (equivalente)","https://www.terabyteshop.com.br/produto/21648/cooler-para-processador-deepcool-ak400-120mm-intel-amd-r-ak400-bknnmn-g-1"],["Pichau · AK400 (equivalente)","https://www.pichau.com.br/cooler-para-processador-deepcool-ak400-120mm-r-ak400-bknnmn-g-1"]]},
+ "cool|Water cooler Montech HyperFlow 240 mm":{q:"water cooler 240mm argb",a:[]},
+ "case|Montech AIR 100 ARGB":{q:"montech air 100 argb",a:[["Terabyte · preto","https://www.terabyteshop.com.br/produto/18715/gabinete-gamer-montech-air-100-argb-mini-tower-vidro-temperado-black-micro-atx"],["Terabyte · open box (branco)","https://www.terabyteshop.com.br/produto/32267/gabinete-gamer-montech-air-100-argb-mini-tower-vidro-temperado-white-micro-atx-open-box"],["KaBuM · AIR 100 Lite (equivalente, 2 fans)","https://www.kabum.com.br/produto/1002982/gabinete-gamer-montech-air-100-lite-mini-tower-lateral-em-vidro-temperado-2x-fans-preto-air100liteb"]]},
+ "case|Montech Heritage PRO":{q:"montech heritage pro",a:[["Terabyte · branco","https://www.terabyteshop.com.br/produto/32691/gabinete-montech-heritage-pro-mini-tower-couro-e-metal-matx-sem-fonte-com-4-fans-branco"]]},
+ "psu|Fonte 650 W 80 Plus Bronze":{q:"fonte 650w 80 plus bronze",a:[["KaBuM · MSI MAG A650BN (equivalente)","https://www.kabum.com.br/produto/1020340/fonte-msi-mag-a650bn-650w-80-plus-bronze-pfc-ativo-preto-306-7zpbz23-ce0"]]},
+ "psu|Fonte 650 W 80 Plus Gold":{q:"fonte 650w 80 plus gold",a:[["Terabyte · MSI MAG A650GL modular (equivalente)","https://www.terabyteshop.com.br/produto/31695/fonte-msi-mag-a650gl-650w-80-plus-gold-pfc-ativo-full-modular-black"],["KaBuM · MSI MAG A650GL modular (equivalente)","https://www.kabum.com.br/produto/462814/fonte-msi-mag-a650gl-650w-80-plus-gold-modular-pfc-ativo-com-cabo-preto-preto"]]},
+ "psu|Fonte 850 W 80 Plus Gold":{q:"fonte 850w 80 plus gold modular",a:[["KaBuM · MSI MAG A850GL branca (equivalente)","https://www.kabum.com.br/produto/508060/fonte-msi-mag-a850gl-850w-80-plus-gold-modular-pfc-ativo-branco-mag-a850gl-pcie5-white"]]},
+ "os|Windows 11 Pro 64 bits":{q:"windows 11 pro oem",a:[["TerabyteShop · COEM DVD","https://www.terabyteshop.com.br/produto/25771/licenca-coem-windows-11-pro-64-bit-brazilian-1pk-dsp-oei-dvd"],["TerabyteShop · OEM","https://www.terabyteshop.com.br/produto/21103/windows-11-pro-3264bits-oem-portugues-brasil-x22-45886"],["KaBuM · licença","https://www.kabum.com.br/produto/779708/licenca-windows-11-pro-64-bits"]]}
+};
+C.forEach(c=>{const k=key(c);if(OVR[k]){Object.assign(c,OVR[k]);if(OVR[k].fl===null)delete c.fl}const e=EXTRA[k];c.alts=e?e.a:[];c.q=e?e.q:c.nome});
+const enc=q=>encodeURIComponent(q);
+function searchLinks(q){return[["Pichau","https://www.pichau.com.br/search?q="+enc(q)],["KaBuM","https://www.kabum.com.br/busca/"+q.trim().replace(/\s+/g,"-")],["Terabyte","https://www.terabyteshop.com.br/busca?str="+enc(q)],["Mercado Livre","https://lista.mercadolivre.com.br/"+q.trim().replace(/\s+/g,"-")],["Magalu","https://www.magazineluiza.com.br/busca/"+q.trim().replace(/\s+/g,"+")+"/"],["Google Shopping","https://www.google.com/search?tbm=shop&q="+enc(q)]]}
+
 const LAB={"processador":"cpu","placa-mae":"board","memoria":"ram","armazenamento":"ssd","placa de video":"gpu","refrigeracao":"cool","gabinete":"case","fonte":"psu","sistema":"os"};
 const CATN={cpu:"Processador",board:"Placa-mãe",ram:"Memória",ssd:"Armazenamento",gpu:"Placa de vídeo",cool:"Refrigeração",case:"Gabinete",psu:"Fonte",os:"Sistema"};
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -177,6 +223,11 @@ function run(){
     d.querySelector(".meta").textContent="Loja: "+c.loja;
     const a=d.querySelector("a");a.href=c.url;
     if(c.fl)d.querySelector(".flag").textContent=c.fl;
+    const info=d.children[1];
+    const mk=(titulo,arr)=>{if(!arr.length)return;const w=document.createElement("div");w.className="alts";const l=document.createElement("span");l.className="label";l.textContent=titulo;w.appendChild(l);
+      arr.forEach(([t,u])=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=t;w.appendChild(a)});info.appendChild(w)};
+    mk("Outras lojas e modelos",c.alts);
+    mk("Buscar e ver estoque",searchLinks(c.q));
     list.appendChild(d)});
   window.__miss=miss;window.__tot=rows.length;summarize();
 }
@@ -207,7 +258,7 @@ Fonte: Fonte 650 W 80 Plus Bronze (ATX · PFC ativo)
 Sistema: Windows 11 Pro 64 bits (Licença OEM)
 Valor médio estimado: R$ 13.700`;run()};
 $("cp").onclick=()=>{
-  const t=found.map(c=>CATN[c.cat]+": "+c.prod+"\n"+c.url).join("\n\n");
+  const t=found.map(c=>CATN[c.cat]+": "+c.prod+"\n"+c.url+c.alts.map(a=>"\n"+a[0]+": "+a[1]).join("")).join("\n\n");
   const ok=()=>{$("cp").textContent="Links copiados";setTimeout(()=>$("cp").textContent="Copiar todos os links",1800)};
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{
     const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();ok()})};
