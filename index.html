@@ -175,6 +175,25 @@ const EXTRA={
  "os|Windows 11 Pro 64 bits":{q:"windows 11 pro oem",a:[["TerabyteShop · COEM DVD","https://www.terabyteshop.com.br/produto/25771/licenca-coem-windows-11-pro-64-bit-brazilian-1pk-dsp-oei-dvd"],["TerabyteShop · OEM","https://www.terabyteshop.com.br/produto/21103/windows-11-pro-3264bits-oem-portugues-brasil-x22-45886"],["KaBuM · licença","https://www.kabum.com.br/produto/779708/licenca-windows-11-pro-64-bits"]]}
 };
 C.forEach(c=>{const k=key(c);if(OVR[k]){Object.assign(c,OVR[k]);if(OVR[k].fl===null)delete c.fl}const e=EXTRA[k];c.alts=e?e.a:[];c.q=e?e.q:c.nome});
+
+/* ===== Novas opções: placas-mãe e gabinetes com USB-C (preços estimados) ===== */
+C.push(
+ {cat:"board",nome:"Gigabyte H810M H",prod:"Gigabyte H810M H (LGA1851, mATX, DDR5)",loja:"TerabyteShop",l:640,v:704,url:"https://www.terabyteshop.com.br/produto/37484/placa-mae-gigabyte-h810m-h-chipset-h810-intel-lga-1851-matx-ddr5",fl:"Preço estimado. Confirme no link."},
+ {cat:"board",nome:"ASUS TUF Gaming B860-PLUS WIFI",prod:"ASUS TUF Gaming B860-PLUS WIFI (90MB1JL0-M0EAY0, ATX)",loja:"TerabyteShop",l:1450,v:1595,url:"https://www.terabyteshop.com.br/produto/41597/placa-mae-asus-tuf-gaming-b860-plus-wifi-chipset-b860-intel-lga-1851-atx-ddr5-90mb1jl0-m0eay0",fl:"Preço estimado. Confirme no link."},
+ {cat:"case",nome:"Aquário G-Fire CG300W",prod:"Gabinete Aquário G-Fire CG300W mATX, USB tipo C, vidro, sem fans (branco)",loja:"KaBuM",l:250,v:275,url:"https://www.kabum.com.br/produto/1020638/gabinete-gamer-aquario-m-atx-usb-tipo-c-branco-g-fire-vidro-sem-fonte-fans-cg300w",fl:"Preço estimado. Confirme no link."},
+ {cat:"case",nome:"Ninja Kazan X3",prod:"Gabinete Ninja Kazan X3 mini tower mATX, USB-C, 3 fans",loja:"TerabyteShop",l:345,v:380,url:"https://www.terabyteshop.com.br/produto/38250/gabinete-gamer-ninja-kazan-x3-mini-tower-vidro-temperado-m-atx-sem-fonte-com-3-fans-preto-gn-cs-kzmab3f",fl:"Preço estimado. Confirme no link."},
+ {cat:"case",nome:"ASUS Prime AP201",prod:"Gabinete ASUS Prime AP201 mesh mATX (branco)",loja:"KaBuM",l:435,v:479,url:"https://www.kabum.com.br/produto/546502/gabinete-asus-ap201-prime-case-mesh-mid-tower-branca-90dc00g3-b30000",fl:"Preço estimado. Confirme no link e se a porta USB tipo C frontal está incluída."},
+ {cat:"case",nome:"Aitek Delta Hyperion",prod:"Gabinete Aitek DELTA-HYPERION GM mid tower M-ATX/ITX, USB tipo C",loja:"KaBuM",l:275,v:303,url:"https://www.kabum.com.br/produto/922138",fl:"Preço estimado. Confirme no link."}
+);
+Object.assign(EXTRA,{
+ "board|Gigabyte H810M H":{q:"placa mae H810M LGA1851",a:[["Pichau","https://www.pichau.com.br/placa-mae-gigabyte-h810m-h-ddr5-lga1851-m-atx-chipset-intel-h810-h810m-h-gigabyte"],["KaBuM · ASRock H810M-H (equivalente)","https://www.kabum.com.br/produto/777009/placa-mae-asrock-h810m-h-intel-lga1851-h810-matx-ddr5-90-mxbsz"],["KaBuM · MSI PRO H810M-B (equivalente)","https://www.kabum.com.br/produto/892544/placa-mae-msi-pro-h810m-b-intel-ddr5-matx-preto-pro-h810m-b"],["Terabyte · ASUS Prime H810M-A (equivalente)","https://www.terabyteshop.com.br/produto/36619/placa-mae-asus-prime-h810m-a-chipset-h810-intel-lga-1851-matx-ddr5-90mb1kk0-m0eay0"]]},
+ "board|ASUS TUF Gaming B860-PLUS WIFI":{q:"placa mae B860 ATX LGA1851",a:[["KaBuM","https://www.kabum.com.br/produto/703180/placa-mae-asus-tuf-gaming-b860-plus-wifi-intel-lga-1851-atx-ddr5-wi-fi-bluetooth-tuf-gaming-b860-plus-wifi"],["Terabyte · Gigabyte B860 Gaming X WIFI6E (equivalente ATX)","https://www.terabyteshop.com.br/produto/37486/placa-mae-gigabyte-b860-gaming-x-wifi6e-chipset-b860-intel-lga-1851-atx-ddr5"],["Terabyte · MSI B860 Gaming Plus WIFI (equivalente ATX)","https://www.terabyteshop.com.br/produto/37367/placa-mae-msi-b860-gaming-plus-wifi-chipset-b860-intel-lga-1851-atx-ddr5"]]},
+ "case|Aquário G-Fire CG300W":{q:"gabinete usb tipo c sem fans",a:[["KaBuM · C3Tech Aquarius MT-G810 sem fans (equivalente, confirmar USB-C)","https://www.casasbahia.com.br/gabinete-gamer-aquarius-c3tech-mt-g810-sem-fans-branco/p/1567480203"],["KaBuM · DeepCool CH270 mATX sem fans (equivalente, confirmar USB-C)","https://www.kabum.com.br/produto/1007296/gabinete-gamer-deepcool-ch270-microatx-vertical-sem-fans-branco"]]},
+ "case|Ninja Kazan X3":{q:"ninja kazan x3",a:[["Terabyte · branco","https://www.terabyteshop.com.br/produto/38252/gabinete-gamer-ninja-kazan-x3-mini-tower-vidro-temperado-m-atx-sem-fonte-com-3-fans-branco-gn-cs-kzmaw3f"]]},
+ "case|ASUS Prime AP201":{q:"asus ap201 gabinete",a:[]},
+ "case|Aitek Delta Hyperion":{q:"gabinete aitek usb tipo c",a:[]}
+});
+C.slice(-6).forEach(c=>{const k=key(c),e=EXTRA[k];c.alts=e?e.a:[];c.q=e?e.q:c.nome});
 const enc=q=>encodeURIComponent(q);
 function searchLinks(q){return[["Pichau","https://www.pichau.com.br/search?q="+enc(q)],["KaBuM","https://www.kabum.com.br/busca/"+q.trim().replace(/\s+/g,"-")],["Terabyte","https://www.terabyteshop.com.br/busca?str="+enc(q)],["Mercado Livre","https://lista.mercadolivre.com.br/"+q.trim().replace(/\s+/g,"-")],["Magalu","https://www.magazineluiza.com.br/busca/"+q.trim().replace(/\s+/g,"+")+"/"],["Google Shopping","https://www.google.com/search?tbm=shop&q="+enc(q)]]}
 
@@ -268,14 +287,14 @@ const IDN={
  ssd:{s1:"NVMe 1 TB PCIe 4.0",s2:"NVMe 1 TB PCIe 4.0 alto desempenho",s3:"NVMe 1 TB PCIe 4.0 premium"},
  gpu:{g1:"NVIDIA RTX A2000 12 GB",g2:"NVIDIA T1000 8 GB"},
  cooler:{c0:"Cooler original AMD Wraith Stealth",c1:"DeepCool Gammaxx AG400",c2:"DeepCool AK400 Digital SE",c3:"Water cooler Montech HyperFlow 240 mm"},
- case:{k1:"Montech AIR 100 ARGB",k2:"Montech Heritage PRO"},
+ case:{k1:"Montech AIR 100 ARGB",k2:"Montech Heritage PRO",k3:"Aquário G-Fire CG300W",k4:"Ninja Kazan X3",k5:"ASUS Prime AP201",k6:"Aitek Delta Hyperion"},boardX:{b1:"Gigabyte H810M H",b2:"ASUS TUF Gaming B860-PLUS WIFI"},
  psu:{p1:"Fonte 650 W 80 Plus Bronze",p2:"Fonte 650 W 80 Plus Gold",p3:"Fonte 850 W 80 Plus Gold"}};
 function fromHash(){
  const m=location.hash.match(/^#c=(.+)$/);if(!m)return false;
  try{
   const d=JSON.parse(decodeURIComponent(escape(atob(m[1])))),s=d.s,intel=/^u/.test(s.cpu);
   const L=["Estação RIS — "+(d.t||"Cliente"),
-   "Processador: "+IDN.cpu[s.cpu],"Placa-mãe: "+IDN.board[s.cpu],
+   "Processador: "+IDN.cpu[s.cpu],"Placa-mãe: "+(IDN.boardX[s.board]||IDN.board[s.cpu]),
    "Memória: 32 GB DDR5-5600 (2×16 GB) ("+(intel?"CL40":"CL36 · perfil EXPO")+")",
    "Armazenamento: "+IDN.ssd[s.ssd],"Placa de vídeo: "+IDN.gpu[s.gpu],"Refrigeração: "+IDN.cool_(s),
    "Gabinete: "+IDN.case[s.case],"Fonte: "+IDN.psu[s.psu],"Sistema: Windows 11 Pro 64 bits"];
@@ -289,7 +308,7 @@ window.addEventListener("hashchange",fromHash);
 function showSel(d){
   const s=d.s,intel=/^u/.test(s.cpu);
   const L=["Estação RIS — "+(d.t||"Cliente"),
-   "Processador: "+IDN.cpu[s.cpu],"Placa-mãe: "+IDN.board[s.cpu],
+   "Processador: "+IDN.cpu[s.cpu],"Placa-mãe: "+(IDN.boardX[s.board]||IDN.board[s.cpu]),
    "Memória: 32 GB DDR5-5600 (2×16 GB) ("+(intel?"CL40":"CL36 · perfil EXPO")+")",
    "Armazenamento: "+IDN.ssd[s.ssd],"Placa de vídeo: "+IDN.gpu[s.gpu],"Refrigeração: "+IDN.cooler[s.cooler],
    "Gabinete: "+IDN.case[s.case],"Fonte: "+IDN.psu[s.psu],"Sistema: Windows 11 Pro 64 bits"];
